@@ -166,6 +166,7 @@ zoekt staat meestal onderaan.
 | `Service not found` | De servicenaam in Railway wijkt af — zie de opmerking bij stap 8. Draai je twee servers, kijk dan ook of `RAILWAY_SERVICE_PRIVE` exact klopt |
 | Zakelijk rolde uit, privé niet | Kijk in de uitrolstap onder welk kopje het misging. De privé-server komt pas aan de beurt als de zakelijke geslaagd is |
 | `Project token not found` | Het token is ingetrokken of hoort bij een ander project. Maak een nieuwe (stap 7) |
+| `Invalid RAILWAY_TOKEN` | Railway accepteert het token niet meer: verlopen, ingetrokken of opnieuw aangemaakt. Maak een nieuwe (stap 7), vervang hem in GitHub (stap 8: klik bij `RAILWAY_TOKEN` op het potloodje) en start de workflow opnieuw via **Actions → Taakbeheer → Run workflow** |
 | Uitrol slaagt, app doet niets | Kijk in Railway onder **Deploy Logs**. Daar staat wat de server zelf zegt |
 | Blijft hangen op *Taking a snapshot of the code* | Railway is blijven steken. Klik op de drie puntjes bij die uitrol → **Remove**, en start de workflow opnieuw. Je oude versie blijft ondertussen gewoon draaien |
 | Alles leeg na een nieuwe versie | Volume of `DATABASE_PAD` klopt niet (stap 4 en 5) |
