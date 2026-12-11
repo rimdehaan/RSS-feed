@@ -589,11 +589,6 @@ td.c-teller .klaar { color: #27AE60; font-weight: 600; }
   padding: 18px 24px 14px; border-bottom: 1px solid var(--lijn);
 }
 .venster-kop h2 { font-size: 1rem; font-weight: 700; color: var(--donker); }
-.venster-sluit {
-  background: none; border: none; font-size: 1.4rem; cursor: pointer;
-  color: var(--grijs); line-height: 1; padding: 0 6px;
-}
-.venster-sluit:hover { color: var(--donker); }
 .venster-lijf { padding: 20px 24px; overflow-y: auto; flex: 1; }
 .venster-voet {
   padding: 14px 24px 18px; display: flex; justify-content: flex-end; gap: 8px;

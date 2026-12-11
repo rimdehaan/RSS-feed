@@ -187,20 +187,15 @@ async function api(pad, opties = {}) {
 function openVenster(id) { el(id).classList.add('open'); }
 function sluitVenster(id) { el(id).classList.remove('open'); }
 
-// Een venster met data-vast (het bewerkvenster van een taak) gaat alleen dicht
-// via zijn eigen knoppen. Naast het venster klikken of Escape doet daar niets:
-// één verkeerde klik mag nooit een half ingevuld formulier weggooien. Ook niet
-// als je tekst selecteert en de muis buiten het venster loslaat — de browser
-// telt dat als een klik op de achtergrond.
+// Een venster gaat alleen dicht via zijn eigen knoppen: Annuleren, Opslaan,
+// Sluiten of Klaar. Naast het venster klikken of Escape doet niets, en er is
+// geen kruisje rechtsboven. Eén verkeerde klik mag nooit iets weggooien wat je
+// aan het invullen was. Ook niet als je tekst selecteert en de muis buiten het
+// venster loslaat — de browser telt dat als een klik op de achtergrond.
 document.querySelectorAll('.overlay').forEach(overlay => {
   overlay.addEventListener('click', (e) => {
-    const ernaast = e.target === overlay && !overlay.hasAttribute('data-vast');
-    if (ernaast || e.target.hasAttribute('data-sluit')) overlay.classList.remove('open');
+    if (e.target.hasAttribute('data-sluit')) overlay.classList.remove('open');
   });
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  document.querySelectorAll('.overlay.open:not([data-vast])').forEach(o => o.classList.remove('open'));
 });
 
 // ── Als er in de browser iets misgaat ────────────────────────────────────
@@ -1421,22 +1416,34 @@ el('categorieKnop').addEventListener('click', () => {
   el('categorieVenster').classList.add('open');
 });
 
-el('catToevoegen').addEventListener('click', async () => {
+/** Voegt de categorie uit het invulvak toe. Geeft true als dat gelukt is. */
+async function voegCategorieToe() {
   const naam = el('catNaam').value.trim();
   if (!naam) {
     el('catMelding').textContent = 'Geef de categorie een naam.';
-    return;
+    return false;
   }
 
   try {
     await api('/briefje-categorieen', { method: 'POST', body: { naam } });
   } catch (fout) {
     el('catMelding').textContent = fout.message;
-    return;
+    return false;
   }
 
   el('catNaam').value = '';
   await ververColorenEnTekenen();
+  return true;
+}
+
+el('catToevoegen').addEventListener('click', voegCategorieToe);
+
+// Klaar is hier de opslaanknop. Staat er nog een naam in het vak die je niet
+// hebt toegevoegd, dan gebeurt dat alsnog; lukt het niet, dan blijft het
+// venster open met de melding erin.
+el('catKlaar').addEventListener('click', async () => {
+  if (el('catNaam').value.trim() && !(await voegCategorieToe())) return;
+  sluitVenster('categorieVenster');
 });
 
 el('catNaam').addEventListener('keydown', (e) => {
