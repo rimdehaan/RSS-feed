@@ -187,13 +187,20 @@ async function api(pad, opties = {}) {
 function openVenster(id) { el(id).classList.add('open'); }
 function sluitVenster(id) { el(id).classList.remove('open'); }
 
+// Een venster met data-vast (het bewerkvenster van een taak) gaat alleen dicht
+// via zijn eigen knoppen. Naast het venster klikken of Escape doet daar niets:
+// één verkeerde klik mag nooit een half ingevuld formulier weggooien. Ook niet
+// als je tekst selecteert en de muis buiten het venster loslaat — de browser
+// telt dat als een klik op de achtergrond.
 document.querySelectorAll('.overlay').forEach(overlay => {
   overlay.addEventListener('click', (e) => {
-    if (e.target === overlay || e.target.hasAttribute('data-sluit')) overlay.classList.remove('open');
+    const ernaast = e.target === overlay && !overlay.hasAttribute('data-vast');
+    if (ernaast || e.target.hasAttribute('data-sluit')) overlay.classList.remove('open');
   });
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open'));
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.overlay.open:not([data-vast])').forEach(o => o.classList.remove('open'));
 });
 
 // ── Als er in de browser iets misgaat ────────────────────────────────────

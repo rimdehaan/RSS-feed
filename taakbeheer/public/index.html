@@ -343,12 +343,14 @@
   </div>
 </div>
 
-<!-- ── VENSTER: taak toevoegen/bewerken ── -->
-<div class="overlay" id="taakVenster">
+<!-- ── VENSTER: taak toevoegen/bewerken ──
+     data-vast: dit venster gaat alleen dicht met Annuleren of Opslaan. Niet door
+     ernaast te klikken en niet met Escape, want dan ben je al je wijzigingen kwijt.
+     Om dezelfde reden staat er geen kruisje rechtsboven. -->
+<div class="overlay" id="taakVenster" data-vast>
   <div class="venster">
     <div class="venster-kop">
       <h2 id="taakVensterTitel">Nieuw item</h2>
-      <button class="venster-sluit" data-sluit>&times;</button>
     </div>
     <div class="venster-lijf">
       <div class="raster">
